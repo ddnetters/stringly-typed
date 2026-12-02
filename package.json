@@ -39,11 +39,11 @@
     "@actions/github": "^9.1.1",
     "@langchain/anthropic": "^1.6.6",
     "@langchain/aws": "^1.5.3",
-    "@langchain/core": "^1.2.17",
+    "@langchain/core": "^1.5.1",
     "@langchain/google-genai": "^2.3.7",
     "@langchain/openai": "^1.8.5",
     "glob": "^14.0.6",
-    "langchain": "^1.6.7",
+    "langchain": "^1.6.8",
     "zod": "^4.6.7"
   }
 }
