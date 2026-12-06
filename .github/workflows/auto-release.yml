@@ -48,8 +48,9 @@ jobs:
         id: semantic
         run: |
           npx semantic-release 2>&1 | tee release-output.txt
-          if grep -q "Published release" release-output.txt; then
-            VERSION=$(grep -oP "Published release \K[0-9]+\.[0-9]+\.[0-9]+" release-output.txt || true)
+          # semantic-release <26 logs "Published release X", 26+ logs "Release X published"
+          VERSION=$(grep -oP "(Published release \K[0-9]+\.[0-9]+\.[0-9]+|Release \K[0-9]+\.[0-9]+\.[0-9]+(?= published))" release-output.txt | head -1 || true)
+          if [ -n "$VERSION" ]; then
             echo "new_release_published=true" >> $GITHUB_OUTPUT
             echo "new_release_version=$VERSION" >> $GITHUB_OUTPUT
           else
