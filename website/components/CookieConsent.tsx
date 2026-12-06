@@ -23,9 +23,8 @@ export function CookieConsent({
   const [isAnimatingOut, setIsAnimatingOut] = useState(false);
 
   useEffect(() => {
-    const stored = getConsentStatus();
-    setStatus(stored);
-    if (stored === "pending") {
+    // status stays "pending" here: a stored choice simply never shows the banner
+    if (getConsentStatus() === "pending") {
       // Small delay for a nicer entrance
       const timer = setTimeout(() => setIsVisible(true), 1000);
       return () => clearTimeout(timer);

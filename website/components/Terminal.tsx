@@ -16,7 +16,6 @@ interface TerminalProps {
 export default function Terminal({ lines, onComplete }: TerminalProps) {
   const [displayedLines, setDisplayedLines] = useState<TerminalLine[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isTypingComplete, setIsTypingComplete] = useState(false);
 
   // Track which indices we've already processed to prevent duplicates (Strict Mode runs effects twice)
   const processedIndices = useRef<Set<number>>(new Set());
@@ -41,7 +40,6 @@ export default function Terminal({ lines, onComplete }: TerminalProps) {
   useEffect(() => {
     if (isFinished && !completionCalled.current) {
       completionCalled.current = true;
-      setIsTypingComplete(true);
       onComplete?.();
     }
   }, [isFinished, onComplete]);
@@ -95,7 +93,7 @@ export default function Terminal({ lines, onComplete }: TerminalProps) {
         ))}
 
         {/* Currently typing line (only for non-empty lines) */}
-        {currentLine && currentLine.text !== "" && !processedIndices.current.has(currentIndex) && (
+        {currentLine && currentLine.text !== "" && displayedLines.length <= currentIndex && (
           <div className={getLineColor(currentLine.type)}>
             <Typewriter
               key={currentIndex}
