@@ -37,13 +37,13 @@
   "dependencies": {
     "@actions/core": "^3.0.1",
     "@actions/github": "^9.1.1",
-    "@langchain/anthropic": "^1.6.6",
+    "@langchain/anthropic": "^1.6.7",
     "@langchain/aws": "^1.5.3",
-    "@langchain/core": "^1.5.1",
-    "@langchain/google-genai": "^2.3.7",
-    "@langchain/openai": "^1.8.5",
+    "@langchain/core": "^1.5.2",
+    "@langchain/google-genai": "^2.3.8",
+    "@langchain/openai": "^1.8.6",
     "glob": "^14.0.6",
-    "langchain": "^1.6.8",
+    "langchain": "^1.6.10",
     "zod": "^4.6.7"
   }
 }
