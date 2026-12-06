@@ -23,6 +23,11 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # TypeScript 7 (native compiler): typescript-eslint peers <6.1 and ts-jest <7,
+      # so npm cannot resolve it yet. Drop this once both support 7.
+      - dependency-name: "typescript"
+        versions: [">=7"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
