@@ -1,0 +1,53 @@
+{
+  "name": "stringly-typed",
+  "version": "1.8.3",
+  "author": "ddnetters",
+  "description": "🎯 Stringly-Typed - AI-powered brand voice validation for your codebase. GitHub Action for string validation with precision.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "bundle": "esbuild src/main.ts --bundle --platform=node --target=node24 --outfile=dist/index.js --sourcemap",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit",
+    "release:patch": "npm version patch && git push origin main --follow-tags",
+    "release:minor": "npm version minor && git push origin main --follow-tags",
+    "release:major": "npm version major && git push origin main --follow-tags",
+    "prerelease": "npm run test && npm run typecheck && npm run bundle"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/glob": "^9.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "conventional-changelog-conventionalcommits": "^10.4.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "jest": "^30.5.2",
+    "semantic-release": "^26.0.1",
+    "ts-jest": "^29.4.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "@langchain/anthropic": "^1.6.7",
+    "@langchain/aws": "^1.5.3",
+    "@langchain/core": "^1.5.2",
+    "@langchain/google-genai": "^2.3.8",
+    "@langchain/openai": "^1.8.6",
+    "glob": "^15.0.0",
+    "langchain": "^1.6.10",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "glob": "$glob",
+    "test-exclude": {
+      "minimatch": "^11.0.10"
+    }
+  }
+}
