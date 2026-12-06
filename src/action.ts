@@ -18,14 +18,14 @@ async function run(): Promise<void> {
     try {
       checkerOptions = JSON.parse(core.getInput('checker-options') || '{}');
     } catch (error) {
-      throw new Error(`Invalid JSON in checker-options: ${error instanceof Error ? error.message : 'unknown error'}`);
+      throw new Error(`Invalid JSON in checker-options: ${error instanceof Error ? error.message : 'unknown error'}`, { cause: error });
     }
 
     let deciderOptions: Record<string, unknown>;
     try {
       deciderOptions = JSON.parse(core.getInput('decider-options') || '{}');
     } catch (error) {
-      throw new Error(`Invalid JSON in decider-options: ${error instanceof Error ? error.message : 'unknown error'}`);
+      throw new Error(`Invalid JSON in decider-options: ${error instanceof Error ? error.message : 'unknown error'}`, { cause: error });
     }
 
     const commentMode = core.getInput('comment') || 'on-failure';
