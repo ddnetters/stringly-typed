@@ -74,12 +74,10 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
   useScrollDepthTracking(consentStatus === "granted" && isPostHogReady);
 
   useEffect(() => {
-    const status = getConsentStatus();
-    setConsentStatus(status);
-
     // Initialize PostHog only if consent was previously granted
-    if (status === "granted") {
+    if (getConsentStatus() === "granted") {
       initPostHog().then((ph) => {
+        setConsentStatus("granted");
         if (ph) setIsPostHogReady(true);
       });
     }
