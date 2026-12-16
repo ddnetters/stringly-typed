@@ -40,7 +40,7 @@
     "@langchain/core": "^1.5.2",
     "@langchain/google-genai": "^2.3.9",
     "@langchain/openai": "^1.8.8",
-    "glob": "^15.0.0",
+    "glob": "^15.0.3",
     "langchain": "^1.6.11",
     "zod": "^4.6.7"
   },
